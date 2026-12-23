@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -131,6 +131,27 @@
       </div>
     </section>
 
+        <!-- Super Komal Mini-Game -->
+    <section class="game-section card">
+      <div class="section-header">
+        <h2>🎮 Super Komal: Collect Cakes & Gifts!</h2>
+        <p>Jump across the pastel platforms and grab every 🎂 cake and 🎁 gift!</p>
+      </div>
+      <div class="game-hud">
+        <span>Collected: <strong id="gameScore">0</strong> / <strong id="gameTotal">8</strong></span>
+        <button id="startGameBtn" class="glow-btn small">🔄 Restart Game</button>
+      </div>
+      <div class="game-wrap">
+        <canvas id="gameCanvas" width="800" height="380"></canvas>
+      </div>
+      <div class="game-controls">
+        <button id="btnLeft" class="ctrl-btn">⬅️ Left</button>
+        <button id="btnJump" class="ctrl-btn">⬆️ Jump</button>
+        <button id="btnRight" class="ctrl-btn">Right ➡️</button>
+      </div>
+      <p id="gameStatus" class="game-status"></p>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
       <p>Made with 💖, sparkles, and anime cheer for <strong>Komal</strong> • Happy Birthday! 🎂✨</p>
@@ -151,5 +172,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
+
