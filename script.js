@@ -1,4 +1,4 @@
-// Happy Birthday Komal! Interactive Anime Party Script
+﻿// Happy Birthday Komal! Interactive Anime Party Script
 const curtain = document.getElementById('curtain');
 const openGiftBtn = document.getElementById('openGiftBtn');
 const musicBtn = document.getElementById('musicBtn');
@@ -52,7 +52,9 @@ girlCards.forEach((card) => {
 // Web Audio API: Sweet Music-Box "Happy Birthday" Melody (No external MP3 needed!)
 let audioCtx = null;
 let isPlaying = false;
+let isStartingMusic = false;
 let melodyTimer = null;
+let activeOscillators = [];
 
 const notes = [
   // G4 G4 A4 G4 C5 B4
@@ -64,6 +66,15 @@ const notes = [
   // F5 F5 E5 C5 D5 C5
   [698.46, 0.35], [698.46, 0.25], [659.25, 0.6], [523.25, 0.6], [587.33, 0.6], [523.25, 1.3]
 ];
+
+function stopAllMusicNodes() {
+  clearTimeout(melodyTimer);
+  melodyTimer = null;
+  activeOscillators.forEach((osc) => {
+    try { osc.stop(); osc.disconnect(); } catch (_) {}
+  });
+  activeOscillators = [];
+}
 
 function playTone(freq, startTime, duration) {
   const osc = audioCtx.createOscillator();
@@ -79,10 +90,18 @@ function playTone(freq, startTime, duration) {
   gain.connect(audioCtx.destination);
   osc.start(startTime);
   osc.stop(startTime + duration + 0.05);
+
+  activeOscillators.push(osc);
+  osc.onended = () => {
+    activeOscillators = activeOscillators.filter((node) => node !== osc);
+  };
 }
 
 function playBirthdayLoop() {
   if (!isPlaying) return;
+  clearTimeout(melodyTimer);
+  melodyTimer = null;
+
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   }
@@ -91,19 +110,38 @@ function playBirthdayLoop() {
     playTone(freq, t, dur);
     t += dur + 0.06;
   });
-  const totalMs = (t - audioCtx.currentTime) * 1000 + 600;
-  melodyTimer = setTimeout(playBirthdayLoop, totalMs);
+  const totalMs = Math.max(500, (t - audioCtx.currentTime) * 1000 + 600);
+  melodyTimer = setTimeout(() => {
+    if (isPlaying) playBirthdayLoop();
+  }, totalMs);
 }
 
-function toggleMusic(forcePlay = false) {
-  if (forcePlay && isPlaying) return;
-  isPlaying = forcePlay ? true : !isPlaying;
-  if (isPlaying) {
-    musicBtn.textContent = '⏸️ Pause Music';
-    playBirthdayLoop();
-  } else {
-    musicBtn.textContent = '🎵 Play Music';
-    clearTimeout(melodyTimer);
+async function toggleMusic(forcePlay = false) {
+  if (isStartingMusic) return;
+  isStartingMusic = true;
+  try {
+    if (forcePlay && isPlaying) return;
+    isPlaying = forcePlay ? true : !isPlaying;
+
+    if (isPlaying) {
+      stopAllMusicNodes();
+      musicBtn.textContent = '⏸️ Pause Music';
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+      playBirthdayLoop();
+    } else {
+      musicBtn.textContent = '🎵 Play Music';
+      stopAllMusicNodes();
+      if (audioCtx && audioCtx.state === 'running') {
+        await audioCtx.suspend();
+      }
+    }
+  } finally {
+    isStartingMusic = false;
   }
 }
 
@@ -192,7 +230,6 @@ function releaseBalloons(num = 10) {
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Floating sakura petals
   petals.forEach((p) => {
     p.y += p.speedY;
     p.x += p.speedX + Math.sin(p.angle) * 0.4;
@@ -211,7 +248,6 @@ function animate() {
     ctx.restore();
   });
 
-  // Confetti & sparks
   particles = particles.filter((pt) => pt.alpha > 0.02);
   particles.forEach((pt) => {
     pt.x += pt.vx;
@@ -241,7 +277,7 @@ openGiftBtn.addEventListener('click', () => {
   launchConfetti(140);
   launchFireworks();
   releaseBalloons(12);
-});
+}, { once: true });
 
 confettiBtn.addEventListener('click', () => launchConfetti(100));
 fireworkBtn.addEventListener('click', () => launchFireworks());
