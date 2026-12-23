@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Komal! 🎀✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Surprise Curtain Overlay -->
+  <div id="curtain" class="curtain">
+    <div class="curtain-card">
+      <div class="badge">✨ Special Anime Birthday Surprise ✨</div>
+      <h1>A Magical Gift for <span>Komal</span>!</h1>
+      <p>Tap the button below to open your birthday party, launch confetti, start the birthday melody, and meet the anime squad waiting to wish you again and again! 🎀🎂</p>
+      <button id="openGiftBtn" class="glow-btn">🎁 Open Your Surprise, Komal!</button>
+    </div>
+  </div>
+
+  <!-- Floating Sakura / Sparkles Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Music & Controls Bar -->
+  <div class="floating-controls">
+    <button id="musicBtn" class="pill-btn" title="Toggle Birthday Music">🎵 Play Music</button>
+    <button id="confettiBtn" class="pill-btn" title="Launch Confetti">🎉 Confetti Burst</button>
+    <button id="fireworkBtn" class="pill-btn" title="Sparkle Fireworks">🎆 Fireworks</button>
+  </div>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <header class="hero card">
+      <div class="hero-text">
+        <span class="pill-tag">🌸 Happy Birthday 🌸</span>
+        <h1>Happy Birthday, <span class="gradient-name">Komal!</span></h1>
+        <p class="subtitle">
+          May your day be overflowing with kawaii moments, sweet memories, endless laughter, and all the happiness in the world! ✨
+        </p>
+        <div class="hero-actions">
+          <button id="surpriseWishBtn" class="glow-btn small">💖 Get Another Wish</button>
+          <button id="blowCandleBtn" class="outline-btn">🕯️ Blow Out Candles</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="img-frame">
+          <img src="images/anime-squad.jpg" alt="Anime girls celebrating Komal's birthday" onerror="this.src='https://placehold.co/800x450/ffd6e7/d63384?text=Save+anime-squad.jpg+in+images+folder'" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Repeating Group of Anime Girls Wishing Again & Again -->
+    <section class="squad-section card">
+      <div class="section-header">
+        <h2>🎀 The Anime Squad Wishing You Again & Again!</h2>
+        <p>Click any friend below or watch their birthday wishes loop automatically!</p>
+      </div>
+
+      <div class="girls-marquee">
+        <div class="girl-card active" data-index="0">
+          <div class="avatar">🌸</div>
+          <h3>Hana-chan</h3>
+          <p class="mini-bubble">"Happy Birthday Komal! Stay bright and wonderful!"</p>
+        </div>
+        <div class="girl-card" data-index="1">
+          <div class="avatar">🎀</div>
+          <h3>Mika-chan</h3>
+          <p class="mini-bubble">"Wishing you infinite cake, smiles & sparkles!"</p>
+        </div>
+        <div class="girl-card" data-index="2">
+          <div class="avatar">⭐</div>
+          <h3>Yuki-chan</h3>
+          <p class="mini-bubble">"Best day ever for the sweetest birthday star!"</p>
+        </div>
+        <div class="girl-card" data-index="3">
+          <div class="avatar">🍓</div>
+          <h3>Aoi-chan</h3>
+          <p class="mini-bubble">"May all your biggest dreams come true this year!"</p>
+        </div>
+        <div class="girl-card" data-index="4">
+          <div class="avatar">💖</div>
+          <h3>Sakura-chan</h3>
+          <p class="mini-bubble">"Happy Birthday Komal!! We love celebrating you!"</p>
+        </div>
+      </div>
+
+      <div class="live-wish-banner">
+        <span id="liveSpeaker" class="speaker-tag">🌸 Hana-chan says:</span>
+        <span id="liveWishText" class="wish-text">"Happy Birthday Komal! May your smile shine brighter than all the stars tonight! ✨"</span>
+      </div>
+    </section>
+
+    <!-- Interactive Surprise Gallery -->
+    <section class="gallery-section">
+      <h2 class="section-title">✨ Magical Birthday Moments for Komal ✨</h2>
+      <div class="gallery-grid">
+        <article class="card photo-card">
+          <div class="img-frame tall">
+            <img src="images/anime-gift.jpg" alt="Anime girl holding a birthday gift for Komal" onerror="this.src='https://placehold.co/600x800/ffe6f0/d63384?text=Save+anime-gift.jpg+in+images+folder'" />
+          </div>
+          <div class="card-body">
+            <h3>🎁 A Special Gift</h3>
+            <p>Wrapped with love, magic, and good vibes just for you today!</p>
+            <button class="mini-btn gift-pop-btn">Open Mystery Note 💌</button>
+          </div>
+        </article>
+
+        <article class="card photo-card">
+          <div class="img-frame tall">
+            <img src="images/anime-balloons.jpg" alt="Anime girl with balloons and flowers" onerror="this.src='https://placehold.co/600x800/e6f0ff/6f42c1?text=Save+anime-balloons.jpg+in+images+folder'" />
+          </div>
+          <div class="card-body">
+            <h3>🎈 Flowers & Balloons</h3>
+            <p>Floating higher than the clouds with all our happiest wishes!</p>
+            <button class="mini-btn balloon-pop-btn">Release Balloons 🎈</button>
+          </div>
+        </article>
+
+        <article class="card photo-card wide">
+          <div class="img-frame">
+            <img src="images/anime-cake.jpg" alt="Dreamy pastel anime birthday cake" onerror="this.src='https://placehold.co/800x450/fff0f5/d63384?text=Save+anime-cake.jpg+in+images+folder'" />
+          </div>
+          <div class="card-body">
+            <h3>🎂 Make a Wish, Komal!</h3>
+            <p>Close your eyes, make your sweetest birthday wish, and let the sparkles carry it into the sky.</p>
+            <div class="wish-counter">Wishes Celebrated Today: <strong id="wishCount">1</strong> 🎉</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Made with 💖, sparkles, and anime cheer for <strong>Komal</strong> • Happy Birthday! 🎂✨</p>
+    </footer>
+  </main>
+
+  <!-- Mystery Note Modal -->
+  <div id="noteModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn">&times;</button>
+      <div class="modal-emoji">💌</div>
+      <h2>Secret Birthday Note for Komal</h2>
+      <p id="modalMessage">
+        You bring so much joy, kindness, and light wherever you go. Never stop smiling, dreaming big, and being your amazing self. Happy Birthday! 🌸🎀
+      </p>
+      <button id="moreSparkleBtn" class="glow-btn small">✨ Yay! More Confetti!</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
