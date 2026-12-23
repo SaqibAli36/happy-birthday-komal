@@ -309,3 +309,62 @@ moreSparkleBtn.addEventListener('click', () => {
   launchConfetti(100);
   launchFireworks();
 });
+
+
+// Top Fullscreen / Exit Fullscreen Toggle
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+function isFullscreenActive() {
+  return Boolean(
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.msFullscreenElement
+  );
+}
+
+function syncFullscreenButton() {
+  if (!fullscreenBtn) return;
+  if (isFullscreenActive()) {
+    fullscreenBtn.textContent = '🗗 Exit Full Screen';
+    fullscreenBtn.title = 'Exit Full Screen';
+  } else {
+    fullscreenBtn.textContent = '⛶ Full Screen';
+    fullscreenBtn.title = 'Enter Full Screen';
+  }
+}
+
+async function toggleFullscreen() {
+  try {
+    if (!isFullscreenActive()) {
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        await el.requestFullscreen();
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+    }
+  } catch (err) {
+    console.warn('Fullscreen toggle failed:', err);
+  } finally {
+    syncFullscreenButton();
+  }
+}
+
+if (fullscreenBtn) {
+  fullscreenBtn.addEventListener('click', toggleFullscreen);
+}
+
+document.addEventListener('fullscreenchange', syncFullscreenButton);
+document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
+document.addEventListener('msfullscreenchange', syncFullscreenButton);
+syncFullscreenButton();
